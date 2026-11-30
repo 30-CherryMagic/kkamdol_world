@@ -84,11 +84,12 @@ body.loading{overflow:hidden}
 .loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#29a9dc;transition:opacity .7s ease}
 .loader.out{opacity:0;pointer-events:none}
 .loader canvas.water{position:absolute;inset:0;width:100%;height:100%;display:block}
-.ld-txt{position:relative;z-index:1;text-align:center;color:#fff;font-family:"MuseoModerno",sans-serif;
-  text-shadow:0 1px 3px rgba(0,45,100,.45),0 2px 28px rgba(0,50,110,.6)}
+.ld-txt{position:relative;z-index:1;text-align:center;color:#fff;font-family:"MuseoModerno",sans-serif}
+/* 陰影放進 filter（與 blur 同一條濾鏡鏈），避免 Safari 動畫中陰影變成方塊 */
+.ld-1,.ld-2{padding:.3em .6em;margin:-.3em -.6em;filter:blur(0) drop-shadow(0 1px 2px rgba(0,45,100,.45)) drop-shadow(0 2px 16px rgba(0,50,110,.55));will-change:filter,opacity;-webkit-transform:translateZ(0);transform:translateZ(0)}
 .ld-1{display:block;font-weight:700;font-size:clamp(44px,9vw,96px);letter-spacing:.06em;line-height:1.1;animation:ld-focus 1.6s cubic-bezier(.2,.7,.2,1) both}
-.ld-2{display:block;margin-top:.35em;font-weight:500;font-size:clamp(18px,3vw,30px);letter-spacing:.3em;animation:ld-focus 1.6s cubic-bezier(.2,.7,.2,1) .45s both}
-@keyframes ld-focus{from{opacity:0;filter:blur(14px);letter-spacing:.5em}to{opacity:1;filter:blur(0)}}
+.ld-2{display:block;margin-top:.05em;font-weight:500;font-size:clamp(18px,3vw,30px);letter-spacing:.3em;animation:ld-focus 1.6s cubic-bezier(.2,.7,.2,1) .45s both}
+@keyframes ld-focus{from{opacity:0;filter:blur(14px) drop-shadow(0 1px 2px rgba(0,45,100,.45)) drop-shadow(0 2px 16px rgba(0,50,110,.55));letter-spacing:.5em}to{opacity:1;filter:blur(0) drop-shadow(0 1px 2px rgba(0,45,100,.45)) drop-shadow(0 2px 16px rgba(0,50,110,.55))}}
 @media (prefers-reduced-motion:reduce){.ld-1,.ld-2{animation:none}}
 /* ---------- page ---------- */
 #app{display:none}
